@@ -1,0 +1,79 @@
+---
+layout: layouts/base.njk
+section: work
+---
+{%- macro figure(image, sizes, eager) -%}
+  <figure>
+    {% if image.video %}
+      <video controls playsinline preload="metadata"{% if image.poster %} poster="{{ image.poster }}"{% endif %} aria-label="{{ image.alt }}">
+        <source src="{{ image.video }}" type="video/mp4">
+      </video>
+    {% else %}
+      <img src="{{ image.src }}" alt="{{ image.alt }}"{% if sizes %} sizes="{{ sizes }}"{% endif %}{% if eager %} loading="eager"{% endif %}>
+    {% endif %}
+    {% if image.caption %}<figcaption>{{ image.caption }}</figcaption>{% endif %}
+  </figure>
+{%- endmacro -%}
+
+<article class="project">
+  <header class="project-header">
+    <h1>{{ title }}</h1>
+    <p class="project-meta">
+      {%- set meta = [] -%}
+      {%- for item in [year, materials, dimensions] -%}
+        {%- if item %}{% set meta = (meta.push(item), meta) %}{% endif -%}
+      {%- endfor -%}
+      {{ meta | join(" · ") }}
+    </p>
+  </header>
+
+  <div class="prose">
+    {{ content | safe }}
+  </div>
+
+  {% if links %}
+    <ul class="project-links">
+      {% for link in links %}
+        <li><a href="{{ link.url }}">{{ link.label }}</a></li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {# Simple projects: one list of images. #}
+  {% if images %}
+    <div class="gallery">
+      {% for image in images %}
+        {{ figure(image, "", loop.first) }}
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {# Longer projects: groups of images, each with an optional heading and text. #}
+  {% for group in sections %}
+    <section class="project-section">
+      {% if group.heading %}<h2>{{ group.heading }}</h2>{% endif %}
+      {% if group.text %}<p class="section-text">{{ group.text }}</p>{% endif %}
+      {% if group.tiles %}
+        <div class="gallery gallery-cols gallery-tiles">
+          {% for image in group.images %}
+            {{ figure(image, "(min-width: 44em) 12vw, 30vw", false) }}
+          {% endfor %}
+        </div>
+      {% elif group.columns %}
+        <div class="gallery gallery-cols{% if group.columns >= 4 %} gallery-many{% endif %}" style="--cols: {{ group.columns }}">
+          {% for image in group.images %}
+            {{ figure(image, "(min-width: 44em) " ~ (100 / group.columns) | round ~ "vw, 100vw", false) }}
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="gallery">
+          {% for image in group.images %}
+            {{ figure(image, "", false) }}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </section>
+  {% endfor %}
+
+  <p class="back"><a href="/">← All work</a></p>
+</article>

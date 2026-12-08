@@ -1,0 +1,28 @@
+<nav class="filters" aria-label="Filter work">
+  <ul>
+    <li><a href="/"{% if not activeCategory %} aria-current="true"{% endif %}>All</a></li>
+    {% for item in categories %}
+      <li><a href="/{{ item.slug }}/"{% if activeCategory == item.slug %} aria-current="true"{% endif %}>{{ item.title }}</a></li>
+    {% endfor %}
+  </ul>
+</nav>
+
+{% if projects.length %}
+  <ul class="grid">
+    {% for project in projects %}
+      <li>
+        <a class="card" href="{{ project.url }}">
+          {% if project.data.cover %}
+            <img src="{{ project.url }}{{ project.data.cover }}" alt="{{ project.data.coverAlt or '' }}"{% if project.data.coverPosition %} style="object-position: {{ project.data.coverPosition }}"{% endif %} sizes="(min-width: 60em) 33vw, (min-width: 36em) 50vw, 100vw">
+          {% else %}
+            <span class="card-empty" aria-hidden="true"></span>
+          {% endif %}
+          <span class="card-title">{{ project.data.title }}</span>
+          <span class="card-meta">{{ project.data.year }}</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="empty">Work will be added here soon.</p>
+{% endif %}

@@ -1,0 +1,9 @@
+---
+layout: layouts/base.njk
+title: Work
+section: work
+---
+<h1 class="visually-hidden">Work</h1>
+<p class="intro">{{ site.tagline }}</p>
+{% set projects = collections.work %}
+{% include "partials/work-grid.njk" %}

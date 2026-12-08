@@ -1,0 +1,17 @@
+---
+layout: layouts/page.njk
+title: Contact
+description: How to get in touch.
+---
+<dl class="contact">
+  <div>
+    <dt>Email</dt>
+    <dd>{% if site.email %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% else %}[PLACEHOLDER — set "email" in src/_data/site.json]{% endif %}</dd>
+  </div>
+  {% for link in site.links %}
+  <div>
+    <dt>{{ link.label }}</dt>
+    <dd><a href="{{ link.url }}">{{ link.handle or link.url }}</a></dd>
+  </div>
+  {% endfor %}
+</dl>

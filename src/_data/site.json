@@ -1,0 +1,19 @@
+{
+  "title": "Nik Putnam",
+  "tagline": "Ceramics, sculpture, and tools for making",
+  "description": "Nik Putnam makes functional ceramics and sculpture, and builds the software and machines used to make them.",
+  "url": "https://nikputnam.com",
+  "email": "nputnam@gmail.com",
+  "links": [
+    {
+      "label": "Instagram",
+      "handle": "@nik.ceramics",
+      "url": "https://www.instagram.com/nik.ceramics/"
+    },
+    {
+      "label": "GitHub",
+      "handle": "nikputnam",
+      "url": "https://github.com/nikputnam"
+    }
+  ]
+}

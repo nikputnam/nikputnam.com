@@ -1,0 +1,15 @@
+{
+  "name": "nikputnam.com",
+  "version": "1.0.0",
+  "description": "Personal site of Nik Putnam",
+  "scripts": {
+    "start": "eleventy --serve --port=8081",
+    "build": "eleventy"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy-img": "^7.1.1"
+  },
+  "private": true
+}

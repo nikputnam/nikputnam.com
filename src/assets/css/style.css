@@ -1,0 +1,407 @@
+:root {
+  --ink: #1a1a18;
+  --muted: #6b6a65;
+  --line: #e2e0da;
+  --paper: #fbfaf7;
+  --tile: #eceae4;
+  --measure: 38rem;
+  --wide: 76rem;
+  --gap: clamp(1rem, 2.5vw, 2rem);
+  --pad: clamp(1.25rem, 4vw, 3rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Avenir Next", Avenir, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+img,
+picture {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  font-weight: 500;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  padding: 0.5rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* Header and footer */
+
+.site-header,
+main,
+.site-footer {
+  max-width: var(--wide);
+  margin-inline: auto;
+  padding-inline: var(--pad);
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.site-title {
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+
+.site-header ul,
+.filters ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-header nav a,
+.filters a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-header nav a:hover,
+.filters a:hover,
+.site-header nav a[aria-current],
+.filters a[aria-current] {
+  color: var(--ink);
+}
+
+.site-header nav a[aria-current],
+.filters a[aria-current] {
+  text-decoration: underline;
+}
+
+main {
+  min-height: 60vh;
+  padding-block: clamp(1rem, 3vw, 2rem) clamp(3rem, 8vw, 6rem);
+}
+
+.site-footer {
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* Work index */
+
+.intro {
+  max-width: var(--measure);
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.25rem, 2.4vw, 1.625rem);
+  line-height: 1.35;
+}
+
+.filters {
+  margin-bottom: 1.5rem;
+  font-size: 0.9375rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: calc(var(--gap) * 1.25) var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 1rem;
+  text-decoration: none;
+}
+
+.card picture,
+.card > img,
+.card-empty {
+  grid-column: 1 / -1;
+  margin-bottom: 0.625rem;
+  background: var(--tile);
+  aspect-ratio: 1;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  transition: opacity 0.2s;
+}
+
+.card:hover img {
+  opacity: 0.88;
+}
+
+.card:hover .card-title {
+  text-decoration: underline;
+}
+
+.card-meta {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  color: var(--muted);
+}
+
+/* Text pages */
+
+.prose {
+  max-width: var(--measure);
+}
+
+.prose h1,
+.project-header h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.prose h2 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.prose h3 {
+  margin: 1.75rem 0 0.5rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.prose p,
+.prose ul,
+.prose ol {
+  margin: 0 0 1rem;
+}
+
+.prose img {
+  margin-block: 1.5rem;
+}
+
+/* CV: a list of "year — entry" lines */
+
+.cv ul {
+  padding: 0;
+  list-style: none;
+}
+
+.cv li {
+  position: relative;
+  margin-bottom: 0.5rem;
+  padding-left: 6.5rem;
+}
+
+.cv li > strong:first-child {
+  position: absolute;
+  left: 0;
+  font-weight: 400;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Project pages */
+
+.project-header h1 {
+  margin-bottom: 0.25rem;
+}
+
+.project-meta {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery {
+  display: grid;
+  gap: var(--gap);
+  max-width: 56rem;
+  margin-top: 2.5rem;
+}
+
+.gallery figure {
+  margin: 0;
+}
+
+.gallery img {
+  width: 100%;
+  background: var(--tile);
+}
+
+.gallery video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 92vh;
+  background: var(--tile);
+}
+
+/* Full-width images: keep tall photos within one screen. */
+.gallery:not(.gallery-cols) img {
+  max-height: 92vh;
+  object-fit: contain;
+  object-position: left top;
+  background: none;
+}
+
+figcaption {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.project-section {
+  margin-top: 3.5rem;
+}
+
+.project-section h2 {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.section-text {
+  max-width: var(--measure);
+  margin: 0;
+}
+
+.project-section .gallery {
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 44em) {
+  .gallery-cols {
+    grid-template-columns: repeat(var(--cols), 1fr);
+    max-width: none;
+    align-items: start;
+  }
+}
+
+/* Groups of four or more columns stay two across on phones. */
+@media (max-width: 43.99em) {
+  .gallery-many {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+}
+
+/* Many small images, e.g. generated samples: a dense mosaic at every screen size. */
+.gallery.gallery-tiles {
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 0.5rem;
+  max-width: none;
+}
+
+.back {
+  margin-top: 3rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card img {
+    transition: none;
+  }
+}
+
+/* Contact page: one row per way of getting in touch, label then value. */
+.contact {
+  margin: 0;
+}
+
+.contact > div {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.contact dt {
+  flex: 0 0 6.5rem;
+  color: var(--muted, #6b6b6b);
+}
+
+.contact dd {
+  margin: 0;
+}
